@@ -1,484 +1,440 @@
-# Statistics — آمار و احتمال برای امتحان
+# Statistics — Probability & Statistics for Computer Engineering
 
-> **جزوهٔ کامل، یک‌خواندنی و تصویری** — همهٔ مباحث آمار و احتمال مهندسی کامپیوتر در یک ریپو.
-> نسخهٔ تک‌فایلی برای چاپ و PDF: **[Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html)**
-> (باز کن → دکمهٔ «چاپ / ذخیره PDF» → Save as PDF. بدون اینترنت هم کامل کار می‌کند، چون همهٔ تصاویر داخل فایل embed شده‌اند.)
-
----
-
-## فهرست
-
-1. [نقشهٔ خواندن سریع و کلید تشخیص توزیع](#۰-نقشهٔ-خواندن-سریع)
-2. [شمارش: جایگشت، ترکیب، تقسیم اشیای مشابه](#۱-شمارش)
-3. [احتمال: مکمل، شرطی، روابط، احتمال کل، بیز](#۲-احتمال)
-4. [متغیر تصادفی: گسسته/پیوسته، امید و واریانس](#۳-متغیر-تصادفی)
-5. [متغیرهای تصادفی توأم](#۴-متغیرهای-تصادفی-توأم)
-6. [توزیع‌های گسسته](#۵-توزیع‌های-گسسته)
-7. [توزیع‌های پیوسته](#۶-توزیع‌های-پیوسته)
-8. [آمار توصیفی](#۷-آمار-توصیفی)
-9. [نمونه‌گیری، CLT و قانون اعداد بزرگ](#۸-نمونه‌گیری)
-10. [برآورد: نااریبی، گشتاوری، MLE](#۹-برآورد)
-11. [آزمون فرض: خطاها، ناحیهٔ بحرانی، P-value](#۱۰-آزمون-فرض)
-12. [رگرسیون و برآورد آن](#۱۱-رگرسیون)
-13. [ANOVA و کای‌دو](#۱۲-anova-و-کایدو)
-14. [برگهٔ فرمول + مقادیر بحرانی + دام‌ها + تمرین](#۱۳-برگهٔ-فرمول-نهایی)
-15. [فایل‌های ریپو](#فایلهای-ریپو)
+> **A complete, one-read, image-rich exam guide** — every probability and statistics topic for a computer-engineering course, in one place.
+>
+> 📄 **Printable single-file version:** **[Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html)**
+> Open it → click **Print / Save as PDF** → Destination *Save as PDF* → Margins *Minimum* → Background graphics *on*.
+> Every figure is embedded, so the file works offline with no internet connection.
 
 ---
 
-## ۰) نقشهٔ خواندن سریع
+## Contents
 
-مسیر پیشنهادی برای **یک بار خواندن عمیق** پیش از امتحان:
+1. [Quick reading map & distribution identification key](#0-quick-reading-map)
+2. [Counting: permutations, combinations, dividing similar objects](#1-counting)
+3. [Probability: complement, conditional, rules, total probability, Bayes](#2-probability)
+4. [Random variables: discrete/continuous, expectation, variance](#3-random-variables)
+5. [Joint random variables](#4-joint-random-variables)
+6. [Discrete distributions](#5-discrete-distributions)
+7. [Continuous distributions](#6-continuous-distributions)
+8. [Descriptive statistics](#7-descriptive-statistics)
+9. [Sampling, CLT and the law of large numbers](#8-sampling)
+10. [Estimation: unbiasedness, moments, MLE](#9-estimation)
+11. [Hypothesis testing: errors, critical region, p-value](#10-hypothesis-testing)
+12. [Regression and its estimation](#11-regression)
+13. [ANOVA and chi-square](#12-anova-and-chi-square)
+14. [Formula sheet, critical values, traps, drills](#13-formula-sheet)
 
-| بازه | بخوان | بعدش |
+---
+
+## 0) Quick reading map
+
+A plan for **one deep read** before the exam:
+
+| Time | Read | Then do |
 |---|---|---|
-| ۱۰ دقیقه | احتمال (فصل ۲) + امید/واریانس (فصل ۳) | بیز، احتمال کل، Var را بنویس |
-| ۱۵ دقیقه | توزیع‌ها (فصل ۵ و ۶) | از «کلید تشخیص توزیع» تمرین کن |
-| ۱۵ دقیقه | برآورد و آزمون (فصل ۹ و ۱۰) | مراحل ۷گانهٔ آزمون را بنویس |
-| ۱۰ دقیقه | توصیفی + رگرسیون (فصل ۷ و ۱۱) | OLS و R² را بازنویسی کن |
-| ۱۰ دقیقه | برگهٔ فرمول + دام‌ها | تمرین‌های آخر را بدون نگاه حل کن |
+| 0–10 min | Probability + expectation/variance (§2, §3) | Write Bayes, total probability and Var from memory |
+| 10–25 min | Distributions (§5, §6) | Drill the identification key below |
+| 25–40 min | Estimation + testing (§9, §10) | Write the 7 steps of a test once, completely |
+| 40–50 min | Descriptive + regression (§7, §11) | Rewrite the OLS and $R^2$ formulas |
+| 50–60 min | Formula sheet + traps (§13) | Solve the quick drills without looking |
 
-### کلید تشخیص توزیع (مهم‌ترین جدول)
+### Distribution identification key
 
-| صورت سؤال | توزیع |
-|---|---|
-| یک آزمایش، موفق/ناموفق | برنولی `Bernoulli(p)` |
-| n آزمایش ثابت، شمارش موفقیت | دوجمله‌ای `Binomial(n,p)` |
-| شمارش رویداد در بازه، نرخ ثابت | پواسون `Poisson(λ)` |
-| زمان انتظار تا رویداد بعدی | نمایی `Exponential(λ)` |
-| دادهٔ پیوسته، زنگوله‌ای | نرمال `Normal(μ,σ²)` |
-| مقایسهٔ میانگین چند گروه | ANOVA / `F` |
-| مقایسهٔ فراوانی مشاهده‌شده و انتظاری | کای‌دو `χ²` |
+| What the question says | Distribution |
+| --- | --- |
+| One trial, success/failure only | Bernoulli: $\mathrm{Bernoulli}(p)$ |
+| $n$ fixed trials, count the successes | Binomial: $\mathrm{Binomial}(n,p)$ |
+| Count events in an interval, constant rate, $n$ not fixed | Poisson: $\mathrm{Poisson}(\lambda)$ |
+| Waiting time until the next event, memoryless | Exponential: $\mathrm{Exponential}(\lambda)$ |
+| Continuous data, bell shaped, around a mean | Normal: $\mathcal{N}(\mu,\sigma^{2})$ |
+| Compare means of several groups | ANOVA / $F$ |
+| Compare observed vs expected frequencies | Chi-square: $\chi^{2}$ |
 
-![همهٔ توزیع‌ها](img/all%20dist.png)
-
----
-
-## ۱) شمارش
-
-**جایگشت (ترتیب مهم):**
-
-```
-P(n,k) = n! / (n−k)!        P(n) = n!
-```
-
-**ترکیب (ترتیب مهم نیست):**
-
-```
-C(n,k) = n! / [k!(n−k)!]    C(n,k) = C(n,n−k)
-```
-
-**تقسیم اشیای مشابه (Stars & Bars):** k شیء مشابه بین n جعبهٔ متمایز، جعبه‌ها می‌توانند خالی باشند:
-
-```
-تعداد راه‌ها = C(n+k−1, k)
-```
-
-مثال: ۳ شیرینی مشابه بین ۴ بچه → `C(6,3)=20`.
-
-> **دام:** اگر اشیا متمایز باشند و جعبه‌ها متمایز، جواب `n^k` است نه Stars & Bars.
+![Overview of the five main distributions](img/all%20dist.png)
 
 ---
 
-## ۲) احتمال
+## 1) Counting
 
-**احتمال مکمل — هر «حداقل یک» را با این حل کن:**
+**Permutation** — order matters:
 
-```
-P(Aᶜ) = 1 − P(A)
-```
+$$P(n,k)=\frac{n!}{(n-k)!}\qquad P(n)=n!$$
 
-مثال: حداقل یک شیر در ۴ پرتاب = `1 − (1/2)⁴ = 15/16`.
+**Combination** — order does not matter:
 
-**احتمال شرطی:**
+$$\binom{n}{k}=\frac{n!}{k!\,(n-k)!}\qquad \binom{n}{k}=\binom{n}{n-k}$$
 
-```
-P(A|B) = P(A∩B) / P(B),  P(B) > 0
-```
+**Dividing similar objects (stars and bars)** — $k$ identical objects into $n$ distinct boxes, boxes may be empty:
 
-**روابط پرکاربرد:**
+$$\text{number of ways}=\binom{n+k-1}{k}$$
 
-| رابطه | فرمول |
-|---|---|
-| اجتماع | `P(A∪B) = P(A) + P(B) − P(A∩B)` |
-| دمورگان | `(A∪B)ᶜ = Aᶜ∩Bᶜ` ، `(A∩B)ᶜ = Aᶜ∪Bᶜ` |
-| استقلال | `P(A∩B) = P(A)P(B) ⇔ P(A|B)=P(A)` |
-| بونیفر | `P(A∪B) ≤ P(A)+P(B)` |
+Example: 3 identical candies among 4 children gives $\binom{6}{3}=20$.
 
-**قانون احتمالات کل** (B₁…Bₙ افراز فضای نمونه):
-
-```
-P(A) = Σ P(A|Bᵢ)·P(Bᵢ)
-```
-
-**قضیهٔ بیز:**
-
-```
-P(Bᵢ|A) = P(A|Bᵢ)·P(Bᵢ) / P(A)
-```
-
-**مثال کامل (تست پزشکی):** شیوع ۱٪، حساسیت ۹۹٪، ویژگی ۹۵٪:
-
-```
-P(D|+) = (0.99×0.01) / (0.99×0.01 + 0.05×0.99) ≈ 0.167
-```
-
-فقط ۱۶٫۷٪ — چون بیماری نادر است. این «اثر نرخ پایه» است.
-
-> **دام:** `P(A|B)` را با `P(B|A)` قاطی نکن. سؤال معمولاً دومی را می‌دهد و اولی را می‌خواهد.
+> **Exam trap:** if the objects are *distinct* and the boxes are distinct, the answer is $n^{k}$, not stars and bars. Always ask first: identical or distinct objects? May boxes be empty?
 
 ---
 
-## ۳) متغیر تصادفی
+## 2) Probability
 
-| | گسسته | پیوسته |
-|---|---|---|
-| تابع | `p(x)=P(X=x)`، `Σp=1` | `f(x)`، `∫f=1` |
-| احتمال یک نقطه | معنی دارد | صفر |
-| CDF | `F(x)=Σ_{t≤x}p(t)` | `F(x)=∫_{-∞}^{x}f(t)dt` |
+**Complement** — every "at least one" question starts here:
 
-```
-E[X] = Σ x·p(x)     E[X] = ∫ x·f(x)dx
-E[aX+b] = aE[X]+b    E[X+Y] = E[X]+E[Y]
-Var(X) = E[X²] − (E[X])²
-Var(aX+b) = a²Var(X)
-Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y)
-Cov(X,Y) = E[XY] − E[X]E[Y]
-ρ = Cov(X,Y)/(σₓσ_y) ∈ [−1, 1]
-```
+$$P(A^{c})=1-P(A)$$
 
-> **دام:** `Var(aX+b)=a²Var(X)` — b حذف می‌شود و علامت a مهم نیست.
+Example: at least one head in 4 tosses is $1-\left(\tfrac12\right)^{4}=\tfrac{15}{16}$.
 
----
+**Conditional probability:**
 
-## ۴) متغیرهای تصادفی توأم
+$$P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0$$
 
-```
-گسسته: p(x,y)=P(X=x,Y=y)، ΣΣp=1
-پیوسته: f(x,y)، ∫∫f=1
+**Rules you actually use:**
 
-حاشیه‌ای:  pₓ(x)=Σ_y p(x,y)      fₓ(x)=∫f(x,y)dy
-شرطی:     P(X=x|Y=y)=p(x,y)/p_Y(y)
-استقلال:  p(x,y)=pₓ(x)p_Y(y)  ⇔  Cov(X,Y)=0 (لازم، نه کافی)
-```
+| Rule | Formula |
+| --- | --- |
+| Union | $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ |
+| De Morgan | $(A\cup B)^{c}=A^{c}\cap B^{c}$, $(A\cap B)^{c}=A^{c}\cup B^{c}$ |
+| Independence | $P(A\cap B)=P(A)P(B)\iff P(A\mid B)=P(A)$ |
+| Union bound | $P(A\cup B)\le P(A)+P(B)$ |
 
-**میانگین نمونه:** برای X₁…Xₙ مستقل و هم‌توزیع:
+**Law of total probability** — for a partition $B_1,\dots,B_n$:
 
-```
-E[X̄]=μ ، Var(X̄)=σ²/n ، Var(ΣXᵢ)=nσ²
-```
+$$P(A)=\sum_{i=1}^{n}P(A\mid B_i)\,P(B_i)$$
 
-اگر X و Y مستقل و نرمال باشند: `X+Y ~ N(μ₁+μ₂, σ₁²+σ₂²)`.
+**Bayes' theorem:**
+
+$$P(B_i\mid A)=\frac{P(A\mid B_i)\,P(B_i)}{P(A)}$$
+
+**Worked example (medical test):** prevalence $1\%$, sensitivity $99\%$, specificity $95\%$ (so $5\%$ false positives). Given a positive test:
+
+$$P(D\mid +)=\frac{0.99(0.01)}{0.99(0.01)+0.05(0.99)}=\frac{0.0099}{0.0594}\approx0.167$$
+
+Only $16.7\%$ — because the disease is rare, most positives are false. This is the base-rate effect.
+
+> **Exam trap:** $P(A\mid B)\neq P(B\mid A)$. The question usually gives one and asks for the other — draw the tree.
 
 ---
 
-## ۵) توزیع‌های گسسته
+## 3) Random variables
 
-### برنولی
+| | Discrete | Continuous |
+| --- | --- | --- |
+| Function | $p(x)=P(X=x)$, $\sum_x p(x)=1$ | $f(x)$, $\int f(x)\,dx=1$ |
+| Probability of a point | $P(X=x)=p(x)$ | zero — only intervals count |
+| CDF | $F(x)=\sum_{t\le x}p(t)$ | $F(x)=\int_{-\infty}^{x}f(t)\,dt$ |
 
-```
-P(X=1)=p، P(X=0)=1−p        E=p، Var=p(1−p)
-```
+$$\mathrm{E}[X]=\sum_x x\,p(x)\qquad \mathrm{E}[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx$$
 
-![برنولی](img/Bernoulli%20Distribution.png)
+$$\mathrm{E}[aX+b]=a\,\mathrm{E}[X]+b\qquad \mathrm{E}[X+Y]=\mathrm{E}[X]+\mathrm{E}[Y]$$
 
-### دوجمله‌ای
+$$\mathrm{Var}(X)=\mathrm{E}\left[X^{2}\right]-\left(\mathrm{E}[X]\right)^{2}\qquad \mathrm{Var}(aX+b)=a^{2}\mathrm{Var}(X)$$
 
-```
-P(X=k) = C(n,k) p^k (1−p)^{n−k}      E=np، Var=np(1−p)
-```
+$$\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)$$
 
-![دوجمله‌ای](img/Binomial%20Distribution.png)
+$$\mathrm{Cov}(X,Y)=\mathrm{E}[XY]-\mathrm{E}[X]\mathrm{E}[Y]\qquad \rho=\frac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y},\quad -1\le\rho\le1$$
 
-مثال: دقیقاً ۴ شیر در ۱۰ پرتاب = `C(10,4)/2¹⁰ ≈ 0.205`.
+If $X,Y$ are independent then $\mathrm{Cov}(X,Y)=0$; the converse is **not** true.
 
-### پواسون
-
-```
-P(X=k) = e^{−λ} λ^k / k!             E=λ، Var=λ
-```
-
-![پواسون](img/Poisson%20Distribution.png)
-
-مثال: میانگین ۳ ایمیل در ساعت → `P(X=2)=e⁻³·9/2 ≈ 0.224`.
-
-**تقریب:** اگر n≥20 و p≤0.05 → `Binomial(n,p) ≈ Poisson(np)`.
-
-### بقیهٔ گسسته‌ها
-
-| توزیع | فرمول | کاربرد |
-|---|---|---|
-| هندسی | `P(X=k)=(1−p)^{k−1}p`، `E=1/p` | تا اولین موفقیت |
-| فوق‌هندسی | بدون جایگذاری | نمونه‌گیری از جمعیت محدود |
-| منفی دوجمله‌ای | تا r-امین موفقیت | تعمیم هندسی |
+> **Exam trap:** $\mathrm{Var}(aX+b)=a^{2}\mathrm{Var}(X)$ — the sign of $a$ disappears and $b$ is irrelevant, but $\mathrm{E}[aX+b]=a\mathrm{E}[X]+b$.
 
 ---
 
-## ۶) توزیع‌های پیوسته
+## 4) Joint random variables
 
-### یکنواخت
+$$\text{discrete: } p(x,y)=P(X=x,Y=y),\ \sum_x\sum_y p(x,y)=1$$
 
-```
-f(x)=1/(b−a)      E=(a+b)/2، Var=(b−a)²/12
-```
+$$\text{continuous: } f(x,y),\ \iint f(x,y)\,dx\,dy=1$$
 
-### نمایی
+**Marginal:**
 
-```
-f(x)=λe^{−λx}، x≥0     E=1/λ، Var=1/λ²
-P(X>t)=e^{−λt}
-بی‌حافظگی: P(X>s+t | X>s) = P(X>t)
-```
+$$p_X(x)=\sum_y p(x,y)\qquad f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy$$
 
-![نمایی](img/Exponential%20Distribution.png)
+**Conditional:**
 
-### نرمال
+$$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}$$
 
-```
-f(x)= 1/(σ√(2π)) · e^{−(x−μ)²/(2σ²)}
-Z = (X−μ)/σ ~ N(0,1)
-```
+**Independence:**
 
-![نرمال](img/Normal%20Distribution.png)
+$$X\perp Y\iff p(x,y)=p_X(x)\,p_Y(y)\iff \mathrm{Cov}(X,Y)=0\ \text{(necessary, not sufficient)}$$
 
-**قاعدهٔ ۶۸–۹۵–۹۹٫۷:** ±1σ ≈ ۶۸٪، ±2σ ≈ ۹۵٪، ±3σ ≈ ۹۹٫۷٪.
+If $X\sim\mathcal{N}(\mu_1,\sigma_1^{2})$ and $Y\sim\mathcal{N}(\mu_2,\sigma_2^{2})$ are independent:
 
-**تقریب نرمال به دوجمله‌ای:** اگر np≥5 و n(1−p)≥5، با **تصحیح پیوستگی ۰٫۵**:
+$$X+Y\sim\mathcal{N}\left(\mu_1+\mu_2,\ \sigma_1^{2}+\sigma_2^{2}\right)$$
 
-```
-P(X≤k) ≈ Φ( (k+0.5−np) / √(np(1−p)) )
-```
+**Sample mean properties** for i.i.d. $X_1,\dots,X_n$:
 
-### بقیهٔ پیوسته‌ها
-
-| توزیع | E و Var | کاربرد |
-|---|---|---|
-| گاما | `E=αβ، Var=αβ²` | جمع نمایی‌ها |
-| بتا | `E=α/(α+β)` | نسبت‌ها روی [0,1] |
-| کای‌دو `χ²(df)` | `E=df، Var=2df` | واریانس، برازش، استقلال |
-| t | دم سنگین‌تر از نرمال | σ نامعلوم، n کوچک |
-| F | نسبت دو کای‌دو | ANOVA |
-
-![کای‌دو](img/chi-square-Distribution.png)
-
-![اینفوگرافیک توزیع‌ها](Common%20Probability%20Distributions%20Infographic.png)
+$$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad \mathrm{Var}\left(\sum_{i=1}^{n}X_i\right)=n\sigma^{2}$$
 
 ---
 
-## ۷) آمار توصیفی
+## 5) Discrete distributions
 
-```
-x̄ = Σxᵢ/n
-s² = Σ(xᵢ−x̄)²/(n−1)     ← نمونه (نااریب)
-s = √s²
-IQR = Q3 − Q1
-```
+### Bernoulli($p$)
 
-| شاخص | نکته |
-|---|---|
-| میانه | مقاوم به پرت |
-| چارک / IQR | پرت اگر خارج از `[Q1−1.5IQR, Q3+1.5IQR]` |
-| چولگی | مثبت = دم راست |
-| کشیدگی | نرمال ≈ 3 (اضافی ≈ 0) |
-| نمودار | هیستوگرام، باکس‌پلات، Q–Q، اسکاتر |
+$$P(X=1)=p,\quad P(X=0)=1-p\qquad \mathrm{E}[X]=p,\quad \mathrm{Var}(X)=p(1-p)$$
 
-> **دام:** واریانس نمونه با n−1؛ واریانس جامعه با n.
+![Bernoulli distribution](img/Bernoulli%20Distribution.png)
 
----
+### Binomial($n,p$)
 
-## ۸) نمونه‌گیری
+$$P(X=k)=\binom{n}{k}p^{k}(1-p)^{n-k},\quad k=0,\dots,n$$
 
-```
-E[X̄]=μ ، Var(X̄)=σ²/n ، SE=σ/√n (یا s/√n)
-CLT: (X̄−μ)/(σ/√n) → N(0,1) برای n≥30
-LLN: X̄ → μ
-```
+$$\mathrm{E}[X]=np,\quad \mathrm{Var}(X)=np(1-p)$$
 
-مثال: n=50، μ=100، σ=20 → `P(X̄>105)`: `Z=(105−100)/(20/√50)=1.768` → `≈0.0385`.
+![Binomial distribution](img/Binomial%20Distribution.png)
 
-برای نسبت: `p̂` با میانگین p و واریانس `p(1−p)/n`.
+Example: exactly 4 heads in 10 tosses is $\binom{10}{4}\left(\tfrac12\right)^{10}\approx0.205$.
 
----
+### Poisson($\lambda$)
 
-## ۹) برآورد
+$$P(X=k)=\frac{e^{-\lambda}\lambda^{k}}{k!},\quad k=0,1,2,\dots\qquad \mathrm{E}[X]=\mathrm{Var}(X)=\lambda$$
 
-**نااریبی و معیارها:**
+![Poisson distribution](img/Poisson%20Distribution.png)
 
-```
-Bias(θ̂) = E[θ̂] − θ        نااریب ⇔ Bias=0
-MSE = Var(θ̂) + Bias²
-```
+**Approximation:** when $n$ is large, $p$ small and $np$ moderate, $\mathrm{Binomial}(n,p)\approx\mathrm{Poisson}(\lambda=np)$; usual rule $n\ge20$, $p\le0.05$.
 
-- **سازگاری:** با n→∞ به θ میل کند.
-- **کارایی:** بین نااریب‌ها، واریانس کمتر بهتر.
-- واریانس نمونه با مخرج n **اریب** است؛ با `n−1` نااریب.
+### Other discrete distributions
 
-**روش گشتاوری:** گشتاور نمونه = گشتاور جامعه.
-پواسون → `λ̂=X̄` ، نمایی → `λ̂=1/X̄`.
-
-**حداکثر درست‌نمایی (MLE):**
-
-```
-L(θ)=Π f(xᵢ|θ)     ℓ(θ)=Σ ln f(xᵢ|θ)     dℓ/dθ=0
-```
-
-| توزیع | برآورد MLE |
-|---|---|
-| برنولی | `p̂ = Σxᵢ/n` |
-| پواسون | `λ̂ = X̄` |
-| نرمال | `μ̂=X̄`، `σ̂²=Σ(Xᵢ−X̄)²/n` (با n!) |
-
-![برآورد پواسون](img/estimating_poisson.png)
-
-> **دام:** MLE واریانس با n است، برآورد نااریب با n−1.
+| Distribution | Formula | Use |
+| --- | --- | --- |
+| Geometric($p$) | $P(X=k)=(1-p)^{k-1}p$, $\mathrm{E}[X]=\frac{1}{p}$ | trials until the first success |
+| Hypergeometric | sampling without replacement | lottery-type problems |
+| Negative binomial | trials until the $r$-th success | generalises the geometric |
 
 ---
 
-## ۱۰) آزمون فرض
+## 6) Continuous distributions
 
-**خطاهای آماری:**
+### Uniform($a,b$)
 
-| واقعیت | رد H₀ | رد نکردن H₀ |
-|---|---|---|
-| H₀ درست | خطای نوع ۱ (α) | ✅ |
-| H₀ نادرست | ✅ | خطای نوع ۲ (β) |
+$$f(x)=\frac{1}{b-a}\qquad \mathrm{E}[X]=\frac{a+b}{2},\quad \mathrm{Var}(X)=\frac{(b-a)^{2}}{12}$$
 
-```
-توان = 1 − β
-```
+### Exponential($\lambda$)
 
-**آمارهٔ آزمون:**
+$$f(x)=\lambda e^{-\lambda x},\ x\ge0\qquad \mathrm{E}[X]=\frac{1}{\lambda},\quad \mathrm{Var}(X)=\frac{1}{\lambda^{2}}\qquad P(X>t)=e^{-\lambda t}$$
 
-```
-σ معلوم:      Z = (X̄−μ₀)/(σ/√n)
-σ نامعلوم:    t = (X̄−μ₀)/(s/√n)، df=n−1
-```
+![Exponential distribution](img/Exponential%20Distribution.png)
 
-**ناحیهٔ بحرانی:** مقادیر آماره که H₀ را رد می‌کنیم. دوسویه α=0.05 → `|Z|>1.96`.
+**Memorylessness:** $P(X>s+t\mid X>s)=P(X>t)$.
 
-**P-value:** احتمال دادهٔ به این شدت یا شدیدتر به شرط درستی H₀.
+### Normal $\mathcal{N}(\mu,\sigma^{2})$
 
-```
-p ≤ α → رد H₀        p > α → شواهد کافی نیست
-```
+$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}\qquad \mathrm{E}[X]=\mu,\quad \mathrm{Var}(X)=\sigma^{2}\qquad Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$$
 
-![ناحیهٔ بحرانی](img/hypo1.png)
-![تفسیر نتیجه](img/hypo2.png)
+![Normal distribution](img/Normal%20Distribution.png)
 
-**مراحل ۷گانه:** H₀/H₁ → α → آماره → محاسبه → مقدار بحرانی/P-value → تصمیم → تفسیر.
+**68–95–99.7 rule:** $\pm1\sigma\approx68\%$, $\pm2\sigma\approx95\%$, $\pm3\sigma\approx99.7\%$.
 
-> **دام:** «H₀ را قبول می‌کنیم» غلط است؛ «شواهد کافی برای رد نیست» درست است. P-value احتمال درستی H₀ نیست.
+**Normal approximation to the binomial** with continuity correction:
 
-![اینفوگرافیک آزمون فرض](Hypothesis%20Testing.png)
+$$P(X\le k)\approx\Phi\!\left(\frac{k+0.5-np}{\sqrt{np(1-p)}}\right)$$
 
----
+### Other continuous distributions
 
-## ۱۱) رگرسیون
+| Distribution | Mean & variance | Use |
+| --- | --- | --- |
+| Gamma$(\alpha,\beta)$ | $\alpha\beta$, $\alpha\beta^{2}$ | sum of exponentials, time to the $r$-th event |
+| Beta$(\alpha,\beta)$ | $\frac{\alpha}{\alpha+\beta}$ | proportions on $[0,1]$ |
+| $\chi^{2}(df)$ | $df$, $2\,df$ | variance, goodness of fit, independence |
+| Student $t(\nu)$ | heavier tails | $\sigma$ unknown, small $n$ |
+| $F(d_1,d_2)$ | ratio of two $\chi^{2}$ | ANOVA, comparing variances |
 
-```
-Y = β₀ + β₁X + ε
-β̂₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²
-β̂₀ = ȳ − β̂₁x̄
-SST = SSR + SSE
-R² = SSR/SST = 1 − SSE/SST
-σ̂² = SSE/(n−2)
-β̂ = (XᵀX)⁻¹XᵀY   (چندمتغیره)
-t = β̂ⱼ / SE(β̂ⱼ)
-```
+![Chi-square distribution](img/chi-square-Distribution.png)
 
-تشخیص‌ها: باقیمانده‌ها (خطی بودن، همسانی واریانس)، دوربین–واتسون (خودهمبستگی)، VIF (چندخطی).
-
-> **دام:** همبستگی ≠ علیت. R² بالا یعنی توضیح خوب، نه رابطهٔ علّی.
+![Common probability distributions infographic](Common%20Probability%20Distributions%20Infographic.png)
 
 ---
 
-## ۱۲) ANOVA و کای‌دو
+## 7) Descriptive statistics
 
-```
-SST = SSB + SSW
-F = MSB/MSW = [SSB/(k−1)] / [SSW/(N−k)]
-H₀: μ₁ = μ₂ = … = μₖ
-η² = SSB/SST
-```
+$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^{2}\qquad \mathrm{IQR}=Q_3-Q_1$$
 
-| منبع | SS | df | MS | F |
-|---|---|---|---|---|
-| بین‌گروهی | SSB | k−1 | MSB | F |
-| درون‌گروهی | SSW | N−k | MSW | |
-| کل | SST | N−1 | | |
+| Measure | Note |
+| --- | --- |
+| Median | robust to outliers |
+| Quartiles / IQR | outlier outside $[Q_1-1.5\,\mathrm{IQR},\ Q_3+1.5\,\mathrm{IQR}]$ |
+| Skewness | positive = right tail |
+| Kurtosis | normal $\approx3$ (excess $\approx0$) |
+| Plots | histogram, box plot, Q–Q, scatter |
 
-فرض‌ها: استقلال، نرمال بودن، همسانی واریانس. دوطرفه: `SST = SSA+SSB+SSAB+SSE`.
-
-**کای‌دو:**
-
-```
-χ² = Σ (Oᵢ−Eᵢ)²/Eᵢ
-برازش: df = k−1−(#پارامتر برآوردشده)
-استقلال: Eᵢⱼ=(جمع سطر×جمع ستون)/N، df=(r−1)(c−1)
-```
-
-جزئیات بیشتر ANOVA در [ANOVA.md](ANOVA.md).
+> **Exam trap:** the sample variance divides by $n-1$; the population variance divides by $n$.
 
 ---
 
-## ۱۳) برگهٔ فرمول نهایی
+## 8) Sampling
 
-| موضوع | فرمول |
-|---|---|
-| مکمل | `P(Aᶜ)=1−P(A)` |
-| شرطی | `P(A|B)=P(A∩B)/P(B)` |
-| اجتماع | `P(A∪B)=P(A)+P(B)−P(A∩B)` |
-| احتمال کل | `P(A)=ΣP(A|Bᵢ)P(Bᵢ)` |
-| بیز | `P(Bᵢ|A)=P(A|Bᵢ)P(Bᵢ)/P(A)` |
-| امید/واریانس | `E=Σxp`، `Var=E[X²]−(E[X])²` |
-| برنولی | `E=p، Var=p(1−p)` |
-| دوجمله‌ای | `E=np، Var=np(1−p)` |
-| پواسون | `E=Var=λ` |
-| نمایی | `E=1/λ، Var=1/λ²` |
-| نرمال | `Z=(X−μ)/σ` |
-| کای‌دو | `E=df، Var=2df` |
-| میانگین نمونه | `E[X̄]=μ، Var=σ²/n` |
-| آزمون | `Z=(X̄−μ₀)/(σ/√n)`، `t=(X̄−μ₀)/(s/√n)` |
-| رگرسیون | `β̂₁=Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²`، `R²=SSR/SST` |
-| ANOVA | `F=MSB/MSW` |
+$$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad \mathrm{SE}(\bar{X})=\frac{\sigma}{\sqrt{n}}\ \text{or}\ \frac{s}{\sqrt{n}}$$
 
-**مقادیر بحرانی Z:**
+$$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\ \xrightarrow{\ d\ }\ \mathcal{N}(0,1)\ \text{(CLT, usually } n\ge30)\qquad \bar{X}\to\mu\ \text{(LLN)}$$
 
-| α | دوسویه | یک‌سویه |
-|---|---|---|
+For a sample proportion: mean $p$, variance $\frac{p(1-p)}{n}$, valid when $np\ge5$ and $n(1-p)\ge5$.
+
+---
+
+## 9) Estimation
+
+**Bias, unbiasedness and MSE:**
+
+$$\mathrm{Bias}(\hat{\theta})=\mathrm{E}[\hat{\theta}]-\theta\qquad \text{unbiased}\iff \mathrm{E}[\hat{\theta}]=\theta$$
+
+$$\mathrm{MSE}(\hat{\theta})=\mathrm{Var}(\hat{\theta})+\left[\mathrm{Bias}(\hat{\theta})\right]^{2}$$
+
+The variance estimator with denominator $n$ is biased:
+
+$$\mathrm{E}\left[\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^{2}\right]=\frac{n-1}{n}\sigma^{2}$$
+
+**Method of moments:** equate sample and population moments — Poisson gives $\hat{\lambda}=\bar{X}$, exponential gives $\hat{\lambda}=1/\bar{X}$.
+
+**Maximum likelihood:**
+
+$$L(\theta)=\prod_{i=1}^{n}f(x_i\mid\theta)\qquad \ell(\theta)=\sum_{i=1}^{n}\ln f(x_i\mid\theta)\qquad \left.\frac{d\ell}{d\theta}\right|_{\hat{\theta}}=0$$
+
+| Distribution | MLE |
+| --- | --- |
+| Bernoulli | $\hat{p}=\frac{1}{n}\sum_{i=1}^{n}X_i$ |
+| Poisson | $\hat{\lambda}=\bar{X}$ |
+| Normal | $\hat{\mu}=\bar{X}$, $\hat{\sigma}^{2}=\frac{1}{n}\sum (X_i-\bar{X})^{2}$ (divide by $n$) |
+
+![Poisson parameter estimation](img/estimating_poisson.png)
+
+> **Exam trap:** the normal MLE divides by $n$, the unbiased estimator by $n-1$. And always check the second derivative after setting $\frac{d\ell}{d\theta}=0$.
+
+---
+
+## 10) Hypothesis testing
+
+| Reality | Reject $H_0$ | Do not reject $H_0$ |
+| --- | --- | --- |
+| $H_0$ true | Type I error ($\alpha$) | correct |
+| $H_0$ false | correct | Type II error ($\beta$) |
+
+$$\alpha=P(\text{reject }H_0\mid H_0\text{ true})\qquad \beta=P(\text{fail to reject }H_0\mid H_0\text{ false})\qquad \text{Power}=1-\beta$$
+
+**Test statistic:**
+
+$$\sigma\ \text{known: } Z=\frac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}\qquad \sigma\ \text{unknown: } t=\frac{\bar{X}-\mu_0}{s/\sqrt{n}},\quad df=n-1$$
+
+**Critical region:** two-tailed with $\alpha=0.05$ rejects when $|Z|>1.96$; right-tailed rejects when $Z>1.645$.
+
+**P-value:**
+
+$$\text{p-value}=P(\text{data at least this extreme}\mid H_0\text{ true})\qquad p\le\alpha\Rightarrow\text{reject }H_0$$
+
+![Critical region and p-value](img/hypo1.png)
+![Interpreting the outcome](img/hypo2.png)
+
+**The 7 steps:** $H_0/H_1$ → choose $\alpha$ → choose the statistic → compute it → critical value or p-value → decide → interpret in the words of the question.
+
+> **Exam trap:** never write "we accept $H_0$" — write "there is not enough evidence to reject $H_0$". The p-value is not the probability that $H_0$ is true.
+
+![Hypothesis testing infographic](Hypothesis%20Testing.png)
+
+---
+
+## 11) Regression
+
+$$Y=\beta_0+\beta_1X+\varepsilon\qquad \hat{\beta}_1=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sum_{i=1}^{n}(x_i-\bar{x})^{2}}\qquad \hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}$$
+
+$$\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\qquad R^{2}=\frac{\mathrm{SSR}}{\mathrm{SST}}=1-\frac{\mathrm{SSE}}{\mathrm{SST}}\qquad \hat{\sigma}^{2}=\frac{\mathrm{SSE}}{n-2}$$
+
+$$\mathrm{Var}(\hat{\beta}_1)=\frac{\sigma^{2}}{\sum (x_i-\bar{x})^{2}}\qquad t=\frac{\hat{\beta}_j}{\mathrm{SE}(\hat{\beta}_j)}\qquad \hat{\boldsymbol{\beta}}=(\mathbf{X}^{\top}\mathbf{X})^{-1}\mathbf{X}^{\top}\mathbf{Y}$$
+
+Diagnostics: residual plots (linearity, constant variance), Durbin–Watson (autocorrelation), VIF (multicollinearity).
+
+> **Exam trap:** correlation is not causation; a high $R^2$ means a good explanation, not a causal claim.
+
+---
+
+## 12) ANOVA and chi-square
+
+$$\mathrm{SST}=\mathrm{SSB}+\mathrm{SSW}\qquad F=\frac{\mathrm{MSB}}{\mathrm{MSW}}=\frac{\mathrm{SSB}/(k-1)}{\mathrm{SSW}/(N-k)}\qquad H_0:\ \mu_1=\dots=\mu_k$$
+
+| Source | SS | df | MS | $F$ |
+| --- | --- | --- | --- | --- |
+| Between groups | SSB | $k-1$ | MSB | $\mathrm{MSB}/\mathrm{MSW}$ |
+| Within groups | SSW | $N-k$ | MSW | |
+| Total | SST | $N-1$ | | |
+
+Assumptions: independence, normality of residuals, equal variances. Why not several t-tests? The family-wise Type I error inflates. Effect size $\eta^{2}=\mathrm{SSB}/\mathrm{SST}$. Two-way ANOVA decomposes $\mathrm{SST}=\mathrm{SSA}+\mathrm{SSB}+\mathrm{SSAB}+\mathrm{SSE}$.
+
+**Chi-square:**
+
+$$\chi^{2}=\sum_{i}\frac{(O_i-E_i)^{2}}{E_i}\qquad E_{ij}=\frac{(\text{row total})(\text{column total})}{N},\quad df=(r-1)(c-1)$$
+
+Goodness of fit uses $df=k-1-(\text{estimated parameters})$; expected counts should be $\ge5$. Also $Z^{2}\sim\chi^{2}(1)$.
+
+More ANOVA detail in [ANOVA.md](ANOVA.md).
+
+---
+
+## 13) Formula sheet
+
+| Topic | Golden formula |
+| --- | --- |
+| Complement | $P(A^{c})=1-P(A)$ |
+| Conditional | $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ |
+| Union | $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ |
+| Total probability | $P(A)=\sum_i P(A\mid B_i)P(B_i)$ |
+| Bayes | $P(B_i\mid A)=\frac{P(A\mid B_i)P(B_i)}{P(A)}$ |
+| Expectation / variance | $\mathrm{E}[X]=\sum_x x\,p(x)$, $\mathrm{Var}(X)=\mathrm{E}[X^{2}]-(\mathrm{E}[X])^{2}$ |
+| Bernoulli | $\mathrm{E}=p$, $\mathrm{Var}=p(1-p)$ |
+| Binomial | $\mathrm{E}=np$, $\mathrm{Var}=np(1-p)$ |
+| Poisson | $\mathrm{E}=\mathrm{Var}=\lambda$ |
+| Exponential | $\mathrm{E}=\frac{1}{\lambda}$, $\mathrm{Var}=\frac{1}{\lambda^{2}}$ |
+| Normal | $Z=\frac{X-\mu}{\sigma}$ |
+| Chi-square | mean $=df$, variance $=2\,df$ |
+| Sample mean | $\mathrm{E}[\bar{X}]=\mu$, $\mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}$ |
+| Tests | $Z=\frac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$, $t=\frac{\bar{X}-\mu_0}{s/\sqrt{n}}$ |
+| Regression | $\hat{\beta}_1=\frac{\sum(x-\bar{x})(y-\bar{y})}{\sum(x-\bar{x})^{2}}$, $R^{2}=\frac{\mathrm{SSR}}{\mathrm{SST}}$ |
+| ANOVA | $F=\frac{\mathrm{MSB}}{\mathrm{MSW}}$ |
+
+**Critical $Z$ values:**
+
+| $\alpha$ | Two-tailed | One-tailed |
+| --- | --- | --- |
 | 0.10 | 1.645 | 1.282 |
 | 0.05 | 1.960 | 1.645 |
 | 0.01 | 2.576 | 2.326 |
 
-> t با df کوچک بزرگ‌تر از Z است (df=10، α=0.05 دوسویه → 2.228).
+### Ten exam traps
 
-### دام‌های امتحانی
+1. "At least one" → complement. "Exactly $k$" → PMF. "At most $k$" → CDF.
+2. $P(A\mid B)\neq P(B\mid A)$ — draw the tree.
+3. $\mathrm{Var}(aX+b)=a^{2}\mathrm{Var}(X)$.
+4. Sample variance uses $n-1$; the normal MLE uses $n$.
+5. Poisson when $n$ is not fixed; binomial when $n$ is fixed.
+6. Exponential = waiting time; Poisson = counting in an interval.
+7. $\sigma$ known → $Z$; $\sigma$ unknown → $t$.
+8. A small p-value means reject $H_0$ — not "probability that $H_0$ is true".
+9. A high $R^2$ is not causation.
+10. In ANOVA check the overall $F$ first, then individual comparisons.
 
-1. «حداقل یک» → مکمل. «دقیقاً k» → PMF. «حداکثر k» → CDF.
-2. `P(A|B) ≠ P(B|A)` — با درخت حل کن.
-3. `Var(aX+b)=a²Var(X)`.
-4. واریانس نمونه n−1؛ MLE نرمال n.
-5. پواسون: n ثابت نیست. دوجمله‌ای: n ثابت است.
-6. نمایی = زمان انتظار؛ پواسون = شمارش.
-7. σ معلوم → Z، نامعلوم → t.
-8. P-value کوچک → رد H₀.
-9. R² بالا ≠ علیت.
-10. در ANOVA اول F کلی، بعد مقایسه‌های تکی.
+### Quick drills
 
----
-
-## فایل‌های ریپو
-
-| فایل | محتوا |
-|---|---|
-| [Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html) | **جزوهٔ کامل تک‌فایلی** — تصاویر embed شده، آمادهٔ چاپ/PDF |
-| [statistic.ipynb](statistic.ipynb) | یادداشت اصلی: پیش‌نیاز احتمال، توصیفی، نمونه‌گیری، برآورد، آزمون، رگرسیون، کای‌دو، ناپارامتری |
-| [statistic Distribution.ipynb](statistic%20Distribution.ipynb) | برنولی، دوجمله‌ای، پواسون، نمایی، نرمال، کای‌دو + نمودارها |
-| [Hypothesis Testing.ipynb](Hypothesis%20Testing.ipynb) | آزمون فرض، خطاها، توان، Z/t، ناحیهٔ بحرانی، P-value |
-| [formulas.ipynb](formulas.ipynb) | امید، واریانس، کوواریانس، همبستگی، PDF حاشیه‌ای، جدول توزیع‌ها |
-| [ANOVA.md](ANOVA.md) | ANOVA یک‌طرفه/دوطرفه، تجزیهٔ SS، F، فرض‌ها، اندازهٔ اثر |
-| [img/](img/) | نمودارهای توزیع و آزمون |
+| Question | Answer |
+| --- | --- |
+| At least one head in 3 tosses | $1-\left(\tfrac12\right)^{3}=0.875$ |
+| $\mathrm{Binomial}(20,0.3)$ mean and variance | $6$ and $4.2$ |
+| $\mathrm{Poisson}(5)$, zero events | $e^{-5}\approx0.0067$ |
+| $\mathrm{Exponential}(0.5)$, wait $>2$ | $e^{-1}\approx0.368$ |
+| $\mathcal{N}(50,10^{2})$, $P(X>70)$ | $1-\Phi(2)\approx0.0228$ |
+| $n=36$, $s=12$, standard error | $12/\sqrt{36}=2$ |
+| Two-tailed, $\alpha=0.05$, $Z=2.5$ | reject $H_0$ ($p\approx0.012$) |
+| $\mathrm{SSR}=80$, $\mathrm{SSE}=20$, $R^{2}$ | $0.8$ |
 
 ---
 
-*موفق باشی 🍀*
+## Repository files
+
+| File | Content |
+| --- | --- |
+| [Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html) | **Complete single-file guide** — embedded figures, typeset math, print/PDF ready |
+| [statistic.ipynb](statistic.ipynb) | Main notes: probability prerequisites, descriptive statistics, sampling, estimation, testing, regression, chi-square, nonparametrics |
+| [statistic Distribution.ipynb](statistic%20Distribution.ipynb) | Bernoulli, binomial, Poisson, exponential, normal, chi-square with plots |
+| [Hypothesis Testing.ipynb](Hypothesis%20Testing.ipynb) | Testing, errors, power, Z/t tests, critical region, p-value |
+| [formulas.ipynb](formulas.ipynb) | Expectation, variance, covariance, correlation, marginal PDF, distribution table |
+| [ANOVA.md](ANOVA.md) | One-way/two-way ANOVA, SS decomposition, F, assumptions, effect sizes |
+| [img/](img/) | Distribution and hypothesis-testing figures |
+
+---
+
+*Good luck with the exam!* 🍀
