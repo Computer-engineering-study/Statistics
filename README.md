@@ -9,29 +9,36 @@
 
 ---
 
----
+## 📚 درس‌نامهٔ کامل — هر موضوع، یک صفحه
 
-## 📚 Complete lessons — one page per topic
+هر موضوع یک **صفحهٔ مستقل** دارد با این ساختار:
 
-Every topic below is a **full standalone lesson**: definition, all formulas derived, worked examples with arithmetic, exam traps and a self-check list. Click a topic to open its page.
+| بخش | چه چیزی می‌گیری |
+| --- | --- |
+| 🎯 این فصل، در یک نگاه | کل فصل در دو سه خط ساده |
+| 💡 با یک مثال روزمره | تشبیه روزمره، قبل از فرمول |
+| 📖 درس کامل | قدم‌به‌قدم، هر نماد معرفی می‌شود |
+| ✍️ مثال‌های حل‌شده | با تمام حساب‌وکتاب |
+| ❓ سؤال‌های ذهنی | پاسخ «چرا این‌طور است؟» |
+| ⚠️ دام‌های امتحانی | اشتباه‌های رایج با دلیل |
 
-| # | Topic | Lesson | ⏱ |
+👉 **[فهرست کامل درس‌ها و مسیرهای مطالعه →](topics/README.md)**
+
+| # | موضوع | درس | ⏱ |
 | --- | --- | --- | --- |
-| ۰۱ | شمارش: جایگشت، ترکیب، تقسیم اشیای مشابه | [Counting](topics/01-counting.md) | ۱۲′ |
-| ۰۲ | احتمال: مکمل، شرطی، احتمال کل، بیز | [Probability](topics/02-probability.md) | ۱۸′ |
-| ۰۳ | متغیر تصادفی و متغیرهای توأم | [Random & Joint Variables](topics/03-joint-variables.md) | ۱۶′ |
-| ۰۴ | توزیع‌های گسسته | [Discrete Distributions](topics/04-discrete-distributions.md) | ۲۰′ |
-| ۰۵ | توزیع‌های پیوسته | [Continuous Distributions](topics/05-continuous-distributions.md) | ۲۰′ |
-| ۰۶ | آمار توصیفی | [Descriptive Statistics](topics/06-descriptive.md) | ۱۴′ |
-| ۰۷ | نمونه‌گیری، CLT، قانون اعداد بزرگ | [Sampling & CLT](topics/07-sampling-clt.md) | ۱۵′ |
-| ۰۸ | برآورد: نااریبی، گشتاوری، MLE | [Estimation](topics/08-estimation.md) | ۲۰′ |
-| ۰۹ | آزمون فرض: خطاها، ناحیهٔ بحرانی، P-value | [Hypothesis Testing](topics/09-hypothesis-testing.md) | ۲۲′ |
-| ۱۰ | رگرسیون و برآورد آن | [Regression](topics/10-regression.md) | ۱۸′ |
-| ۱۱ | تحلیل واریانس | [ANOVA](topics/11-anova.md) | ۱۶′ |
-| ۱۲ | آزمون کای‌دو | [Chi-Square](topics/12-chi-square.md) | ۱۴′ |
-| ۱۳ | برگهٔ فرمول و دام‌ها | [Formula Sheet](topics/13-formula-sheet.md) | ۱۰′ |
-
-👉 **[Index of all lessons with suggested study paths →](topics/README.md)**
+| ۰۱ | شمارش | [Counting](topics/01-counting.md) | ۱۲′ |
+| ۰۲ | احتمال | [Probability](topics/02-probability.md) | ۱۸′ |
+| ۰۳ | متغیر تصادفی و توأم | [Random & Joint](topics/03-joint-variables.md) | ۱۶′ |
+| ۰۴ | توزیع گسسته | [Discrete](topics/04-discrete-distributions.md) | ۲۰′ |
+| ۰۵ | توزیع پیوسته | [Continuous](topics/05-continuous-distributions.md) | ۲۰′ |
+| ۰۶ | آمار توصیفی | [Descriptive](topics/06-descriptive.md) | ۱۴′ |
+| ۰۷ | نمونه‌گیری و CLT | [Sampling](topics/07-sampling-clt.md) | ۱۵′ |
+| ۰۸ | برآورد | [Estimation](topics/08-estimation.md) | ۲۰′ |
+| ۰۹ | آزمون فرض | [Testing](topics/09-hypothesis-testing.md) | ۲۲′ |
+| ۱۰ | رگرسیون | [Regression](topics/10-regression.md) | ۱۸′ |
+| ۱۱ | ANOVA | [ANOVA](topics/11-anova.md) | ۱۶′ |
+| ۱۲ | کای‌دو | [Chi-Square](topics/12-chi-square.md) | ۱۴′ |
+| ۱۳ | برگهٔ فرمول | [Formulas](topics/13-formula-sheet.md) | ۱۰′ |
 
 ---
 
@@ -58,7 +65,7 @@ Each entry links to the **full lesson page** (worked examples + traps). The summ
 
 ## 0) Quick reading map
 
-> 📖 **[Full lesson with worked examples →](topics/01-counting.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/01-counting.md)**
 
 
 A plan for **one deep read** before the exam:
@@ -89,7 +96,7 @@ A plan for **one deep read** before the exam:
 
 ## 1) Counting
 
-> 📖 **[Full lesson with worked examples →](topics/01-counting.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/01-counting.md)**
 
 
 **Permutation** — order matters:
@@ -112,7 +119,7 @@ Example: 3 identical candies among 4 children gives $\binom{6}{3}=20$.
 
 ## 2) Probability
 
-> 📖 **[Full lesson with worked examples →](topics/02-probability.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/02-probability.md)**
 
 
 **Complement** — every "at least one" question starts here:
@@ -154,7 +161,7 @@ Only $16.7\%$ — because the disease is rare, most positives are false. This is
 
 ## 3) Random variables
 
-> 📖 **[Full lesson with worked examples →](topics/03-joint-variables.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/03-joint-variables.md)**
 
 
 | | Discrete | Continuous |
@@ -181,7 +188,7 @@ If $X,Y$ are independent then $\mathrm{Cov}(X,Y)=0$; the converse is **not** tru
 
 ## 4) Joint random variables
 
-> 📖 **[Full lesson with worked examples →](topics/03-joint-variables.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/03-joint-variables.md)**
 
 
 $$\text{discrete: } p(x,y)=P(X=x,Y=y),\ \sum_x\sum_y p(x,y)=1$$
@@ -212,7 +219,7 @@ $$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad
 
 ## 5) Discrete distributions
 
-> 📖 **[Full lesson with worked examples →](topics/04-discrete-distributions.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/04-discrete-distributions.md)**
 
 
 ### Bernoulli($p$)
@@ -251,7 +258,7 @@ $$P(X=k)=\frac{e^{-\lambda}\lambda^{k}}{k!},\quad k=0,1,2,\dots\qquad \mathrm{E}
 
 ## 6) Continuous distributions
 
-> 📖 **[Full lesson with worked examples →](topics/05-continuous-distributions.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/05-continuous-distributions.md)**
 
 
 ### Uniform($a,b$)
@@ -296,7 +303,7 @@ $$P(X\le k)\approx\Phi\!\left(\frac{k+0.5-np}{\sqrt{np(1-p)}}\right)$$
 
 ## 7) Descriptive statistics
 
-> 📖 **[Full lesson with worked examples →](topics/06-descriptive.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/06-descriptive.md)**
 
 
 $$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^{2}\qquad \mathrm{IQR}=Q_3-Q_1$$
@@ -315,7 +322,7 @@ $$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}(x
 
 ## 8) Sampling
 
-> 📖 **[Full lesson with worked examples →](topics/07-sampling-clt.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/07-sampling-clt.md)**
 
 
 $$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad \mathrm{SE}(\bar{X})=\frac{\sigma}{\sqrt{n}}\ \text{or}\ \frac{s}{\sqrt{n}}$$
@@ -328,7 +335,7 @@ For a sample proportion: mean $p$, variance $\frac{p(1-p)}{n}$, valid when $np\g
 
 ## 9) Estimation
 
-> 📖 **[Full lesson with worked examples →](topics/08-estimation.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/08-estimation.md)**
 
 
 **Bias, unbiasedness and MSE:**
@@ -361,7 +368,7 @@ $$L(\theta)=\prod_{i=1}^{n}f(x_i\mid\theta)\qquad \ell(\theta)=\sum_{i=1}^{n}\ln
 
 ## 10) Hypothesis testing
 
-> 📖 **[Full lesson with worked examples →](topics/09-hypothesis-testing.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/09-hypothesis-testing.md)**
 
 
 | Reality | Reject $H_0$ | Do not reject $H_0$ |
@@ -394,7 +401,7 @@ $$\text{p-value}=P(\text{data at least this extreme}\mid H_0\text{ true})\qquad 
 
 ## 11) Regression
 
-> 📖 **[Full lesson with worked examples →](topics/10-regression.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/10-regression.md)**
 
 
 $$Y=\beta_0+\beta_1X+\varepsilon\qquad \hat{\beta}_1=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sum_{i=1}^{n}(x_i-\bar{x})^{2}}\qquad \hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}$$
@@ -411,7 +418,7 @@ Diagnostics: residual plots (linearity, constant variance), Durbin–Watson (aut
 
 ## 12) ANOVA and chi-square
 
-> 📖 **[Full lesson with worked examples →](topics/11-anova.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/11-anova.md)**
 
 
 $$\mathrm{SST}=\mathrm{SSB}+\mathrm{SSW}\qquad F=\frac{\mathrm{MSB}}{\mathrm{MSW}}=\frac{\mathrm{SSB}/(k-1)}{\mathrm{SSW}/(N-k)}\qquad H_0:\ \mu_1=\dots=\mu_k$$
@@ -436,7 +443,7 @@ More ANOVA detail in [ANOVA.md](ANOVA.md).
 
 ## 13) Formula sheet
 
-> 📖 **[Full lesson with worked examples →](topics/13-formula-sheet.md)**
+> 📖 **[درس کامل با مثال‌های حل‌شده →](topics/13-formula-sheet.md)**
 
 
 | Topic | Golden formula |
