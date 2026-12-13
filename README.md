@@ -2,9 +2,10 @@
 
 > **A complete, one-read, image-rich exam guide** — every probability and statistics topic for a computer-engineering course, in one place.
 >
-> 📄 **Printable single-file version:** **[Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html)**
-> Open it → click **Print / Save as PDF** → Destination *Save as PDF* → Margins *Minimum* → Background graphics *on*.
-> Every figure is embedded, so the file works offline with no internet connection.
+> 📄 **Printable single-file versions** (open → **Print / Save as PDF** → Margins *Minimum* → Background graphics *on*; every figure and font is embedded, so they work offline):
+>
+> - 🇬🇧 **[Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html)** — English edition
+> - 🇮🇷 **[Statistics-Persian-OneRead.html](Statistics-Persian-OneRead.html)** — Persian edition (RTL, Vazirmatn font embedded)
 
 ---
 
@@ -427,7 +428,8 @@ More ANOVA detail in [ANOVA.md](ANOVA.md).
 
 | File | Content |
 | --- | --- |
-| [Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html) | **Complete single-file guide** — embedded figures, typeset math, print/PDF ready |
+| [Statistics-Exam-OneRead.html](Statistics-Exam-OneRead.html) | **Complete single-file guide (English)** — embedded figures, typeset math, print/PDF ready |
+| [Statistics-Persian-OneRead.html](Statistics-Persian-OneRead.html) | **نسخهٔ فارسی تک‌فایلی** — راست‌به‌چپ، فونت وزیرمتن داخل فایل، آمادهٔ چاپ و PDF |
 | [statistic.ipynb](statistic.ipynb) | Main notes: probability prerequisites, descriptive statistics, sampling, estimation, testing, regression, chi-square, nonparametrics |
 | [statistic Distribution.ipynb](statistic%20Distribution.ipynb) | Bernoulli, binomial, Poisson, exponential, normal, chi-square with plots |
 | [Hypothesis Testing.ipynb](Hypothesis%20Testing.ipynb) | Testing, errors, power, Z/t tests, critical region, p-value |
