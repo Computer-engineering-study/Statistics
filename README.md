@@ -9,26 +9,57 @@
 
 ---
 
+---
+
+## 📚 Complete lessons — one page per topic
+
+Every topic below is a **full standalone lesson**: definition, all formulas derived, worked examples with arithmetic, exam traps and a self-check list. Click a topic to open its page.
+
+| # | Topic | Lesson | ⏱ |
+| --- | --- | --- | --- |
+| ۰۱ | شمارش: جایگشت، ترکیب، تقسیم اشیای مشابه | [Counting](topics/01-counting.md) | ۱۲′ |
+| ۰۲ | احتمال: مکمل، شرطی، احتمال کل، بیز | [Probability](topics/02-probability.md) | ۱۸′ |
+| ۰۳ | متغیر تصادفی و متغیرهای توأم | [Random & Joint Variables](topics/03-joint-variables.md) | ۱۶′ |
+| ۰۴ | توزیع‌های گسسته | [Discrete Distributions](topics/04-discrete-distributions.md) | ۲۰′ |
+| ۰۵ | توزیع‌های پیوسته | [Continuous Distributions](topics/05-continuous-distributions.md) | ۲۰′ |
+| ۰۶ | آمار توصیفی | [Descriptive Statistics](topics/06-descriptive.md) | ۱۴′ |
+| ۰۷ | نمونه‌گیری، CLT، قانون اعداد بزرگ | [Sampling & CLT](topics/07-sampling-clt.md) | ۱۵′ |
+| ۰۸ | برآورد: نااریبی، گشتاوری، MLE | [Estimation](topics/08-estimation.md) | ۲۰′ |
+| ۰۹ | آزمون فرض: خطاها، ناحیهٔ بحرانی، P-value | [Hypothesis Testing](topics/09-hypothesis-testing.md) | ۲۲′ |
+| ۱۰ | رگرسیون و برآورد آن | [Regression](topics/10-regression.md) | ۱۸′ |
+| ۱۱ | تحلیل واریانس | [ANOVA](topics/11-anova.md) | ۱۶′ |
+| ۱۲ | آزمون کای‌دو | [Chi-Square](topics/12-chi-square.md) | ۱۴′ |
+| ۱۳ | برگهٔ فرمول و دام‌ها | [Formula Sheet](topics/13-formula-sheet.md) | ۱۰′ |
+
+👉 **[Index of all lessons with suggested study paths →](topics/README.md)**
+
+---
+
 ## Contents
 
+Each entry links to the **full lesson page** (worked examples + traps). The summary below stays on this page.
+
 1. [Quick reading map & distribution identification key](#0-quick-reading-map)
-2. [Counting: permutations, combinations, dividing similar objects](#1-counting)
-3. [Probability: complement, conditional, rules, total probability, Bayes](#2-probability)
-4. [Random variables: discrete/continuous, expectation, variance](#3-random-variables)
-5. [Joint random variables](#4-joint-random-variables)
-6. [Discrete distributions](#5-discrete-distributions)
-7. [Continuous distributions](#6-continuous-distributions)
-8. [Descriptive statistics](#7-descriptive-statistics)
-9. [Sampling, CLT and the law of large numbers](#8-sampling)
-10. [Estimation: unbiasedness, moments, MLE](#9-estimation)
-11. [Hypothesis testing: errors, critical region, p-value](#10-hypothesis-testing)
-12. [Regression and its estimation](#11-regression)
-13. [ANOVA and chi-square](#12-anova-and-chi-square)
-14. [Formula sheet, critical values, traps, drills](#13-formula-sheet)
+2. [Counting](topics/01-counting.md) — permutations, combinations, identical objects
+3. [Probability](topics/02-probability.md) — complement, conditional, total probability, Bayes
+4. [Random & joint variables](topics/03-joint-variables.md) — expectation, variance, covariance
+5. [Discrete distributions](topics/04-discrete-distributions.md) — Bernoulli, binomial, Poisson, geometric, hypergeometric
+6. [Continuous distributions](topics/05-continuous-distributions.md) — uniform, exponential, normal, normal approximation
+7. [Descriptive statistics](topics/06-descriptive.md) — centre, spread, shape, plots
+8. [Sampling & CLT](topics/07-sampling-clt.md) — standard error, law of large numbers, proportions
+9. [Estimation](topics/08-estimation.md) — unbiasedness, method of moments, MLE
+10. [Hypothesis testing](topics/09-hypothesis-testing.md) — errors, critical region, p-value, confidence intervals
+11. [Regression](topics/10-regression.md) — OLS, R², diagnostics, multiple regression
+12. [ANOVA](topics/11-anova.md) — F test, SS decomposition, post-hoc, effect size
+13. [Chi-square](topics/12-chi-square.md) — goodness of fit, independence
+14. [Formula sheet](topics/13-formula-sheet.md) — critical values, traps, 60-second checklist
 
 ---
 
 ## 0) Quick reading map
+
+> 📖 **[Full lesson with worked examples →](topics/01-counting.md)**
+
 
 A plan for **one deep read** before the exam:
 
@@ -58,6 +89,9 @@ A plan for **one deep read** before the exam:
 
 ## 1) Counting
 
+> 📖 **[Full lesson with worked examples →](topics/01-counting.md)**
+
+
 **Permutation** — order matters:
 
 $$P(n,k)=\frac{n!}{(n-k)!}\qquad P(n)=n!$$
@@ -77,6 +111,9 @@ Example: 3 identical candies among 4 children gives $\binom{6}{3}=20$.
 ---
 
 ## 2) Probability
+
+> 📖 **[Full lesson with worked examples →](topics/02-probability.md)**
+
 
 **Complement** — every "at least one" question starts here:
 
@@ -117,6 +154,9 @@ Only $16.7\%$ — because the disease is rare, most positives are false. This is
 
 ## 3) Random variables
 
+> 📖 **[Full lesson with worked examples →](topics/03-joint-variables.md)**
+
+
 | | Discrete | Continuous |
 | --- | --- | --- |
 | Function | $p(x)=P(X=x)$, $\sum_x p(x)=1$ | $f(x)$, $\int f(x)\,dx=1$ |
@@ -140,6 +180,9 @@ If $X,Y$ are independent then $\mathrm{Cov}(X,Y)=0$; the converse is **not** tru
 ---
 
 ## 4) Joint random variables
+
+> 📖 **[Full lesson with worked examples →](topics/03-joint-variables.md)**
+
 
 $$\text{discrete: } p(x,y)=P(X=x,Y=y),\ \sum_x\sum_y p(x,y)=1$$
 
@@ -168,6 +211,9 @@ $$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad
 ---
 
 ## 5) Discrete distributions
+
+> 📖 **[Full lesson with worked examples →](topics/04-discrete-distributions.md)**
+
 
 ### Bernoulli($p$)
 
@@ -204,6 +250,9 @@ $$P(X=k)=\frac{e^{-\lambda}\lambda^{k}}{k!},\quad k=0,1,2,\dots\qquad \mathrm{E}
 ---
 
 ## 6) Continuous distributions
+
+> 📖 **[Full lesson with worked examples →](topics/05-continuous-distributions.md)**
+
 
 ### Uniform($a,b$)
 
@@ -247,6 +296,9 @@ $$P(X\le k)\approx\Phi\!\left(\frac{k+0.5-np}{\sqrt{np(1-p)}}\right)$$
 
 ## 7) Descriptive statistics
 
+> 📖 **[Full lesson with worked examples →](topics/06-descriptive.md)**
+
+
 $$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^{2}\qquad \mathrm{IQR}=Q_3-Q_1$$
 
 | Measure | Note |
@@ -263,6 +315,9 @@ $$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}(x
 
 ## 8) Sampling
 
+> 📖 **[Full lesson with worked examples →](topics/07-sampling-clt.md)**
+
+
 $$\mathrm{E}[\bar{X}]=\mu\qquad \mathrm{Var}(\bar{X})=\frac{\sigma^{2}}{n}\qquad \mathrm{SE}(\bar{X})=\frac{\sigma}{\sqrt{n}}\ \text{or}\ \frac{s}{\sqrt{n}}$$
 
 $$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\ \xrightarrow{\ d\ }\ \mathcal{N}(0,1)\ \text{(CLT, usually } n\ge30)\qquad \bar{X}\to\mu\ \text{(LLN)}$$
@@ -272,6 +327,9 @@ For a sample proportion: mean $p$, variance $\frac{p(1-p)}{n}$, valid when $np\g
 ---
 
 ## 9) Estimation
+
+> 📖 **[Full lesson with worked examples →](topics/08-estimation.md)**
+
 
 **Bias, unbiasedness and MSE:**
 
@@ -303,6 +361,9 @@ $$L(\theta)=\prod_{i=1}^{n}f(x_i\mid\theta)\qquad \ell(\theta)=\sum_{i=1}^{n}\ln
 
 ## 10) Hypothesis testing
 
+> 📖 **[Full lesson with worked examples →](topics/09-hypothesis-testing.md)**
+
+
 | Reality | Reject $H_0$ | Do not reject $H_0$ |
 | --- | --- | --- |
 | $H_0$ true | Type I error ($\alpha$) | correct |
@@ -333,6 +394,9 @@ $$\text{p-value}=P(\text{data at least this extreme}\mid H_0\text{ true})\qquad 
 
 ## 11) Regression
 
+> 📖 **[Full lesson with worked examples →](topics/10-regression.md)**
+
+
 $$Y=\beta_0+\beta_1X+\varepsilon\qquad \hat{\beta}_1=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sum_{i=1}^{n}(x_i-\bar{x})^{2}}\qquad \hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}$$
 
 $$\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\qquad R^{2}=\frac{\mathrm{SSR}}{\mathrm{SST}}=1-\frac{\mathrm{SSE}}{\mathrm{SST}}\qquad \hat{\sigma}^{2}=\frac{\mathrm{SSE}}{n-2}$$
@@ -346,6 +410,9 @@ Diagnostics: residual plots (linearity, constant variance), Durbin–Watson (aut
 ---
 
 ## 12) ANOVA and chi-square
+
+> 📖 **[Full lesson with worked examples →](topics/11-anova.md)**
+
 
 $$\mathrm{SST}=\mathrm{SSB}+\mathrm{SSW}\qquad F=\frac{\mathrm{MSB}}{\mathrm{MSW}}=\frac{\mathrm{SSB}/(k-1)}{\mathrm{SSW}/(N-k)}\qquad H_0:\ \mu_1=\dots=\mu_k$$
 
@@ -368,6 +435,9 @@ More ANOVA detail in [ANOVA.md](ANOVA.md).
 ---
 
 ## 13) Formula sheet
+
+> 📖 **[Full lesson with worked examples →](topics/13-formula-sheet.md)**
+
 
 | Topic | Golden formula |
 | --- | --- |
@@ -435,6 +505,7 @@ More ANOVA detail in [ANOVA.md](ANOVA.md).
 | [Hypothesis Testing.ipynb](Hypothesis%20Testing.ipynb) | Testing, errors, power, Z/t tests, critical region, p-value |
 | [formulas.ipynb](formulas.ipynb) | Expectation, variance, covariance, correlation, marginal PDF, distribution table |
 | [ANOVA.md](ANOVA.md) | One-way/two-way ANOVA, SS decomposition, F, assumptions, effect sizes |
+| [topics/](topics/) | **One complete lesson per topic** — 13 pages, each with worked examples and traps |
 | [img/](img/) | Distribution and hypothesis-testing figures |
 
 ---
