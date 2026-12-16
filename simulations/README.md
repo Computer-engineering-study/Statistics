@@ -80,16 +80,16 @@ node --experimental-default-type=module --test simulations/tests/*.test.mjs
 
 ## GitHub Pages
 
-`.github/workflows/main.yml` publishes `simulations/` on pushes to `main` and on manual dispatch. It uses the current Node 24-compatible Pages actions. On first-time setup it enables the Pages site using the repository secret `PAGES_ADMIN_TOKEN`; add a rotated fine-grained PAT with Pages write permission under **Settings → Secrets and variables → Actions** before rerunning the workflow. The public URL pattern is:
+`.github/workflows/main.yml` publishes `simulations/` on pushes to `main` and on manual dispatch. It uses the current Node 24-compatible Pages actions. GitHub Pages must be initialized once for this repository (Settings → Pages → Source: GitHub Actions); after that, routine deployments use only the workflow's scoped `GITHUB_TOKEN`. The public URL pattern is:
 
 ```text
 https://computer-engineering-study.github.io/Statistics/simulations/
 https://computer-engineering-study.github.io/Statistics/simulations/sampling-clt/
 ```
 
-If the first run cannot create the Pages site, check the `PAGES_ADMIN_TOKEN` repository secret and organization Pages policy. Once the site is created successfully, the secret may be removed and the workflow simplified by removing `enablement` and its `token` input; routine deployments use the scoped `GITHUB_TOKEN` (`pages: write`, `id-token: write`). Lesson links point to the playground URL; do not place executable scripts in GitHub Markdown.
+The first Pages site creation is a repository-level setup operation; the workflow itself deploys the already-initialized site. Lesson links point to the playground URL; do not place executable scripts in GitHub Markdown.
 
-**Credential safety:** never commit a PAT or paste it into workflow YAML. Any PAT shared in chat should be revoked and replaced with a new secret.
+**Credential safety:** never commit a PAT or paste it into workflow YAML. Any PAT shared in chat should be revoked after use.
 
 ## Adding the next lab
 
