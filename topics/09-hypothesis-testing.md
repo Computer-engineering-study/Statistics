@@ -18,6 +18,8 @@
 
 ---
 
+**[Open the interactive false-positive factory →](https://computer-engineering-study.github.io/Statistics/simulations/false-positive/)** — set α, sample size, and the true effect, then repeat thousands of simulated studies to observe Type I error and power.
+
 ## ۱. ساختار یک آزمون
 
 - $H_0$ (فرض صفر): ادعای پایه، معمولاً «هیچ تفاوتی نیست»

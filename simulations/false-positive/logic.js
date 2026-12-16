@@ -1,0 +1,6 @@
+import { makeRng, normal01 } from '../shared/core.js';
+function erf(x){const sign=x<0?-1:1; x=Math.abs(x); const t=1/(1+0.3275911*x); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return sign*y;}
+export function normalCdf(z){return .5*(1+erf(z/Math.SQRT2));}
+export function twoSidedZPValue(mean,n,nullMean=0,sigma=1){const z=Math.abs((mean-nullMean)*Math.sqrt(n)/sigma);return Math.min(1,2*(1-normalCdf(z)));}
+export function wilsonInterval(successes,n,z=1.96){if(!n)return [0,0];const p=successes/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-r),Math.min(1,c+r)];}
+export function simulateStudies({seed=1,n=30,effect=0,alpha=.05,runs=2000,sigma=1}){const rng=makeRng(seed),nullPValues=new Array(runs),effectPValues=new Array(runs);let falseAlarms=0,detections=0;for(let i=0;i<runs;i++){let sum0=0,sum1=0;for(let j=0;j<n;j++){const z=normal01(rng);sum0+=z;sum1+=z+effect;}const p0=twoSidedZPValue(sum0/n,n,0,sigma),p1=twoSidedZPValue(sum1/n,n,0,sigma);nullPValues[i]=p0;effectPValues[i]=p1;if(p0<alpha)falseAlarms++;if(p1<alpha)detections++;}return {nullPValues,effectPValues,falseAlarms,detections,typeI:falseAlarms/runs,power:detections/runs,typeIInterval:wilsonInterval(falseAlarms,runs),powerInterval:wilsonInterval(detections,runs),alpha,n,effect,runs,seed};}

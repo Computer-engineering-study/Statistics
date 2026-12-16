@@ -49,7 +49,7 @@ Why this fits the repository:
 | 12 Chi-square | Customer-preference experiments | Goodness-of-fit and independence tables; expected counts and cell contributions |
 | 13 Formula sheet | No standalone simulator needed | Use as a reference alongside the topic labs |
 
-The mapping is a plan, not a claim that all 12 labs are already implemented. Build and validate each lab in its own phase rather than cloning one chart template across topics.
+The mapping is a plan, not a claim that all 12 labs are already implemented. Two topic-specific labs are now available: **07 Sampling & CLT** and **09 Hypothesis Testing**. Topics 01–06 and 08, 10–12 remain planned. Build and validate each lab in its own phase rather than cloning one chart template across topics.
 
 ## Phase 2–3 — current prototype
 
