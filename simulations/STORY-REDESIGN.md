@@ -41,4 +41,4 @@ Use one anchor story when it can teach the whole lesson clearly. When a topic co
 - Keep a non-animated “show the steps/data” option, and respect `prefers-reduced-motion`.
 - Provide a short teach-back prompt after the reveal, rather than leaving the learner with numbers alone.
 - Preserve the existing lesson text and language. The playground interface currently uses English; lesson links remain in the repository’s Persian convention.
-- Ship and verify in story-sized phases. First build one complete pilot (recommended: the clinic screening story in Topic 02) and review its interaction style before applying the design system to the other eleven.
+- Ship and verify in story-sized phases. The Topic 02 clinic pilot established the interaction style; the local rewrite now applies a distinct role, decision, evidence reveal, and teach-back to each remaining topic. Add secondary cases where a lesson contains ideas that one scenario cannot honestly cover.

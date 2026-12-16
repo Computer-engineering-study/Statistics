@@ -14,13 +14,15 @@ Use **static, dependency-free playground pages published from `simulations/` wit
 
 ```text
 simulations/
-  index.html                 accessible catalogue of all 12 topic experiments
+  index.html                 story map for 12 topic-specific field missions
   shared/core.js             seeded RNG, distributions, sampling, summaries
-  shared/labs.css            readable responsive system for compact topic labs
-  shared/learning-labs.js    topic-specific simulations and renderers for labs 01–06, 08, 10–12
-  sampling-clt/              full sampling-distribution laboratory
-  false-positive/            repeated hypothesis-test / power laboratory
-  01-counting/ … 12-chi-square/  dedicated pages for the other 10 topics
+  shared/story-template.html shared narrative shell for labs with dedicated story scenes
+  shared/story-labs.js       topic-specific choices, animation, data, and explanations
+  shared/story-lab.css       readable, responsive, reduced-motion-aware story system
+  story-assets/              optimized illustrations for each real-world scenario
+  02-probability/            illustrated clinic pilot with two prevalence case files
+  false-positive/            randomized two-arm trial simulation logic
+  <topic-slug>/              dedicated entry point and story for every lesson 01–12
 ```
 
 Why this fits the repository:
@@ -36,32 +38,25 @@ Why this fits the repository:
 
 | Lesson | Appropriate interactive experience | Statistical behavior made visible |
 | --- | --- | --- |
-| 01 Counting | Seat/role assignment explorer; enumerate small cases | Ordered arrangements vs unordered teams; identical objects and stars-and-bars growth |
-| 02 Probability | Medical-screening population and diagnostic pipeline | Prevalence, sensitivity/specificity, confusion matrix and empirical Bayes posterior |
-| 03 Random & joint variables | Shop baskets / customer-behavior scatter | Joint outcomes, marginals, covariance/correlation as relationship changes |
-| 04 Discrete distributions | Factory inspection station with scenario tabs | Bernoulli/binomial, Poisson arrivals, geometric waiting, hypergeometric sampling without replacement |
-| 05 Continuous distributions | Waiting-time and measurement generator | Real observations from uniform, exponential and normal populations; binomial/normal comparison |
-| 06 Descriptive statistics | Editable classroom-score dataset | Mean/median, quartiles, spread, skew, and outlier effects across histogram/box plot |
-| 07 Sampling & CLT | **Prototype built:** queue waiting-time sampling laboratory | Individual population vs actual sample means, LLN, CLT, SE, replacement, sample size |
-| 08 Estimation | Repeated product-weight sampling | Distribution of method-of-moments and MLE estimates; bias and variance vs truth |
-| 09 Hypothesis testing | Repeated medicine/process trials | Null/alternative, α, β, power, p-values, confidence intervals and practical effect |
-| 10 Regression | House-price generator with editable features | OLS fit, residuals, leverage/outliers and multicollinearity |
-| 11 ANOVA | Teaching-method groups | Within/between variation, F, group comparisons and effect size |
-| 12 Chi-square | Customer-preference experiments | Goodness-of-fit and independence tables; expected counts and cell contributions |
+| 01 Counting | Rescue coordinator builds a volunteer crew or assigns distinct roles | Exact enumeration; combinations vs permutations and why order matters |
+| 02 Probability | Clinic data lead interprets routine-screening vs outbreak positives | Prevalence, sensitivity/specificity, confusion matrix and Bayes posterior |
+| 03 Random & joint variables | Café owner investigates paired waits and order values | Joint observations, marginals, covariance/correlation and association vs cause |
+| 04 Discrete distributions | Bakery manager investigates defects, arrivals, or wait-until-defect | Binomial, Poisson and geometric mechanisms through actual shifts |
+| 05 Continuous distributions | Coastal station diagnoses calibration error, gust waits, or bounded readings | Normal, exponential and uniform continuous processes |
+| 06 Descriptive statistics | Teacher prepares a fair class-score summary | Mean/median, outlier sensitivity, quartiles and spread |
+| 07 Sampling & CLT | Call-centre analyst samples a moving customer queue | Population vs sample vs sampling distribution, standard error and CLT |
+| 08 Estimation | Jam-factory engineer checks whether jars hit the target weight | Confidence interval, precision and long-run coverage |
+| 09 Hypothesis testing | City health board evaluates a randomized treatment trial | Type I/II errors, α, power and p-value evidence |
+| 10 Regression | Bike-courier planner predicts delivery times from routes | OLS, slope, residuals, prediction and influential storm outlier |
+| 11 ANOVA | Principal compares three teaching programmes | Between/within variation, F, effect size and omnibus-test limits |
+| 12 Chi-square | Museum curator tests whether exhibit interest is evenly split | Expected/observed counts, cell contributions and chi-square goodness-of-fit |
 | 13 Formula sheet | No standalone simulator needed | Use as a reference alongside the topic labs |
 
-The mapping is a plan, not a claim that all 12 labs are already implemented. All 12 topic pages are now available in the local build: **01 counting** enumerates ordered roles versus committees; **02 probability** simulates a diagnostic confusion matrix and Bayes predictive value; **03 joint variables** generates paired data and correlation; **04 discrete distributions** samples binomial, Poisson, geometric, and hypergeometric processes; **05 continuous distributions** generates normal, exponential, and uniform observations; **06 descriptive statistics** summarizes an editable dataset; **07 Sampling & CLT** builds an empirical distribution of sample means; **08 estimation** tests confidence-interval coverage; **09 hypothesis testing** measures false alarms and power; **10 regression** fits OLS to generated data with an optional influential outlier; **11 ANOVA** decomposes between/within variation; **12 chi-square** compares observed and expected category counts and cell contributions. These use different representations and interactions rather than one chart copied across topics. The formula sheet remains a reference, not an additional experiment.
+The story redesign keeps these distinct statistical targets, but replaces parameter-only screens with scenes, learner decisions, actual stochastic processes, animated evidence, and a short explanation/teach-back. Story choices are selected topic by topic; a second case is used only where contrast teaches something (the clinic’s rare-condition and outbreak cases are one example). The twelve story directions live in `simulations/STORY-REDESIGN.md`. The formula sheet remains a reference rather than a thirteenth simulator.
 
-## Phase 2–3 — current prototype
+## Story-driven implementation
 
-**Sampling & CLT** is the first end-to-end lab. The scenario is a service queue with customer waiting times. It provides four population shapes (exponential, uniform, normal, bimodal), a generated finite population of 24,000 observations, sample-size and replication controls, replacement choice, and a seed.
-
-- `Draw one sample` displays actual sampled observations and their mean.
-- `Run experiment` performs repeated random sampling and accumulates those actual sample means.
-- The histogram displays the empirical sampling distribution; a normal reference is overlaid only for comparison.
-- Metrics show the generated population's μ and σ, theoretical SE (with finite-population correction when appropriate), empirical SD of the simulated means, and observed coverage within ±2 SE.
-- Saved runs preserve their settings and empirical results for side-by-side comparison.
-- Resetting with the same seed/settings reproduces the same population and sequence of draws.
+The previous form-and-metrics screens are being replaced with narrative field missions. Each asks the learner to make a story-relevant choice before running the process; outcomes are generated from seeded random data and explained after the animated reveal. The Topic 02 clinic pilot uses 2,000 simulated patients and two prevalence contexts, with a true confusion table and Bayes calculation. The other story pages use distinct scenes such as crew assignment, bakery shifts, weather readings, customer trips, jar samples, randomized trials, teaching groups, and museum visitors. The local preview is ahead of the published site; do not call the redesign live until a new authenticated Pages deployment succeeds.
 
 ## Local development
 
