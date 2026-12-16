@@ -102,7 +102,9 @@ $$\eta^2 = \frac{SS_B}{SS_T}$$
 ## Two‑Way ANOVA (Factorial Designs)
 
 ### 7.1 Model
+
 $$Y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$$
+
 ---
 
 ### 7.2 Effects
