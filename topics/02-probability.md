@@ -2,7 +2,7 @@
 
 > **Probability** · ⏱ حدود 18 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/02-probability/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/02-probability/)**
 
 ---
 

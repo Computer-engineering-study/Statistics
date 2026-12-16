@@ -2,7 +2,7 @@
 
 > **Estimation** · ⏱ حدود 20 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/08-estimation/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/08-estimation/)**
 
 ---
 

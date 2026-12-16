@@ -2,7 +2,7 @@
 
 > **Discrete Distributions** · ⏱ حدود 20 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/04-discrete/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/04-discrete/)**
 
 ---
 

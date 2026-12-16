@@ -20,7 +20,7 @@
 
 در این آزمایش، واقعاً از یک جامعهٔ چوله نمونه می‌گیری. اندازهٔ نمونه و تعداد تکرارها را عوض کن، میانگین‌های به‌دست‌آمده را ببین و با خطای معیار نظری مقایسه کن.
 
-**[ورود به آزمایشگاه تعاملی نمونه‌گیری و CLT →](https://computer-engineering-study.github.io/Statistics/simulations/sampling-clt/)**
+**[ورود به آزمایشگاه تعاملی نمونه‌گیری و CLT →](https://computer-engineering-study.github.io/Statistics/sampling-clt/)**
 
 ---
 

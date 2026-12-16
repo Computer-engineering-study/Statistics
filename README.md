@@ -24,7 +24,7 @@
 
 👉 **[فهرست کامل درس‌ها و مسیرهای مطالعه →](topics/README.md)**
 
-🧪 **[Interactive Statistics Playground →](https://computer-engineering-study.github.io/Statistics/simulations/)** — start with the sampling & CLT lab.
+🧪 **[Interactive Statistics Playground →](https://computer-engineering-study.github.io/Statistics/)** — start with the sampling & CLT lab.
 
 | # | موضوع | درس | ⏱ |
 | --- | --- | --- | --- |

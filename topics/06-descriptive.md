@@ -2,7 +2,7 @@
 
 > **Descriptive Statistics** · ⏱ حدود 14 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/06-descriptive/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/06-descriptive/)**
 
 ---
 

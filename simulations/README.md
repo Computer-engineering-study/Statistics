@@ -84,8 +84,8 @@ node --experimental-default-type=module --test simulations/tests/*.test.mjs
 `.github/workflows/main.yml` publishes `simulations/` on pushes to `main` and on manual dispatch. It uses the current Node 24-compatible Pages actions. GitHub Pages must be initialized once for this repository (Settings → Pages → Source: GitHub Actions); after that, routine deployments use only the workflow's scoped `GITHUB_TOKEN`. The public URL pattern is:
 
 ```text
-https://computer-engineering-study.github.io/Statistics/simulations/
-https://computer-engineering-study.github.io/Statistics/simulations/sampling-clt/
+https://computer-engineering-study.github.io/Statistics/
+https://computer-engineering-study.github.io/Statistics/sampling-clt/
 ```
 
 The first Pages site creation is a repository-level setup operation; the workflow itself deploys the already-initialized site. Lesson links point to the playground URL; do not place executable scripts in GitHub Markdown.

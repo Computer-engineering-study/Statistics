@@ -2,7 +2,7 @@
 
 > **Regression** · ⏱ حدود 18 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/10-regression/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/10-regression/)**
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Random Variables & Joint Distributions** · ⏱ حدود 16 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/03-joint-variables/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/03-joint-variables/)**
 
 ---
 

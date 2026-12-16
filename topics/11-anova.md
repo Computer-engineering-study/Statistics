@@ -2,7 +2,7 @@
 
 > **ANOVA** · ⏱ حدود 16 دقیقه · [فهرست درس‌ها](README.md)
 
-**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/11-anova/)**
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/11-anova/)**
 
 ---
 
