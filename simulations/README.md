@@ -14,12 +14,13 @@ Use **static, dependency-free playground pages published from `simulations/` wit
 
 ```text
 simulations/
-  index.html                 playground catalogue
+  index.html                 accessible catalogue of all 12 topic experiments
   shared/core.js             seeded RNG, distributions, sampling, summaries
-  sampling-clt/
-    index.html               accessible simulation structure
-    style.css                responsive visual system
-    app.js                   experiment state and Canvas renderers
+  shared/labs.css            readable responsive system for compact topic labs
+  shared/learning-labs.js    topic-specific simulations and renderers for labs 01–06, 08, 10–12
+  sampling-clt/              full sampling-distribution laboratory
+  false-positive/            repeated hypothesis-test / power laboratory
+  01-counting/ … 12-chi-square/  dedicated pages for the other 10 topics
 ```
 
 Why this fits the repository:
@@ -49,7 +50,7 @@ Why this fits the repository:
 | 12 Chi-square | Customer-preference experiments | Goodness-of-fit and independence tables; expected counts and cell contributions |
 | 13 Formula sheet | No standalone simulator needed | Use as a reference alongside the topic labs |
 
-The mapping is a plan, not a claim that all 12 labs are already implemented. Two topic-specific labs are now available: **07 Sampling & CLT** and **09 Hypothesis Testing**. Topics 01–06 and 08, 10–12 remain planned. Build and validate each lab in its own phase rather than cloning one chart template across topics.
+The mapping is a plan, not a claim that all 12 labs are already implemented. All 12 topic pages are now available in the local build: **01 counting** enumerates ordered roles versus committees; **02 probability** simulates a diagnostic confusion matrix and Bayes predictive value; **03 joint variables** generates paired data and correlation; **04 discrete distributions** samples binomial, Poisson, geometric, and hypergeometric processes; **05 continuous distributions** generates normal, exponential, and uniform observations; **06 descriptive statistics** summarizes an editable dataset; **07 Sampling & CLT** builds an empirical distribution of sample means; **08 estimation** tests confidence-interval coverage; **09 hypothesis testing** measures false alarms and power; **10 regression** fits OLS to generated data with an optional influential outlier; **11 ANOVA** decomposes between/within variation; **12 chi-square** compares observed and expected category counts and cell contributions. These use different representations and interactions rather than one chart copied across topics. The formula sheet remains a reference, not an additional experiment.
 
 ## Phase 2–3 — current prototype
 

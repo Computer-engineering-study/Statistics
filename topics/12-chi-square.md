@@ -2,6 +2,8 @@
 
 > **Chi-Square Tests** · ⏱ حدود 14 دقیقه · [فهرست درس‌ها](README.md)
 
+**[ورود به آزمایشگاه تعاملی →](https://computer-engineering-study.github.io/Statistics/simulations/12-chi-square/)**
+
 ---
 
 ## 🎯 این فصل، در یک نگاه
