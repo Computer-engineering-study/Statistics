@@ -15,18 +15,15 @@
 ### 1.2 Statistical Model (Very Important)
 General ANOVA model:
 
-$$
-Y_{ij} = \mu + \tau_i + \varepsilon_{ij}
-$$
+$$Y_{ij} = \mu + \tau_i + \varepsilon_{ij}$$
+
 Where:
 - $ \mu $: grand mean  
 - $ \tau_i $: treatment (factor level) effect  
 - $ \varepsilon_{ij} \sim N(0, \sigma^2) $
 
 👉 **Constraints**:
-$$
-\sum_{i=1}^{k} \tau_i = 0
-$$
+$$\sum_{i=1}^{k} \tau_i = 0$$
 ---
 
 ## Assumptions of ANOVA 
@@ -50,22 +47,17 @@ $$
 
 ### 3.2 Sum of Squares Decomposition (VERY IMPORTANT)
 
-$$
-SS_T = SS_B + SS_W
-$$
+$$SS_T = SS_B + SS_W$$
+
 Where:
 - **Total**:
-$$
-SS_T = \sum (Y_{ij} - \bar{Y}_{..})^2
-$$
+$$SS_T = \sum (Y_{ij} - \bar{Y}_{..})^2$$
+
 - **Between groups**:
-$$
-SS_B = \sum n_i(\bar{Y}_{i.} - \bar{Y}_{..})^2
-$$
+$$SS_B = \sum n_i(\bar{Y}_{i.} - \bar{Y}_{..})^2$$
+
 - **Within groups**:
-$$
-SS_W = \sum \sum (Y_{ij} - \bar{Y}_{i.})^2
-$$
+- $$SS_W = \sum \sum (Y_{ij} - \bar{Y}_{i.})^2$$
 ---
 
 ### 3.3 Degrees of Freedom
@@ -79,12 +71,8 @@ $$
 
 ### 3.4 Mean Squares & F‑Statistic
 
-$$
-MS_B = \frac{SS_B}{k-1}, \quad MS_W = \frac{SS_W}{N-k}
-$$
-$$
-F = \frac{MS_B}{MS_W}
-$$
+$$MS_B = \frac{SS_B}{k-1}, \quad MS_W = \frac{SS_W}{N-k}$$
+$$F = \frac{MS_B}{MS_W}$$
 ---
 
 ### 3.5 Hypothesis Testing
@@ -106,9 +94,7 @@ $$
 ## Effect Size Measures (Often Forgotten, Very Exammy)
 
 - Eta‑squared:
-$$
-\eta^2 = \frac{SS_B}{SS_T}
-$$
+$$\eta^2 = \frac{SS_B}{SS_T}$$
 - Partial eta‑squared
 - Omega‑squared (less biased)
 
@@ -116,9 +102,7 @@ $$
 ## Two‑Way ANOVA (Factorial Designs)
 
 ### 7.1 Model
-$$
-Y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}
-$$
+$$Y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$$
 ---
 
 ### 7.2 Effects
@@ -129,9 +113,7 @@ $$
 ---
 
 ### 7.3 SS Decomposition
-$$
-SS_T = SS_A + SS_B + SS_{AB} + SS_E
-$$
+$$SS_T = SS_A + SS_B + SS_{AB} + SS_E$$
 ---
 
 
